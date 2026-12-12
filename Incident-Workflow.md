@@ -18,7 +18,7 @@ If nobody acknowledges after the **whole** policy has run, OpenDuty raises a sep
 
 - **Runbook link** on the service: shown beside the incident title (set it with \`PATCH /api/v1/services/{id}\`). It is never sent in notifications or shown on public status pages.
 - **Evidence** attached by investigators. An external investigator (for example [OpenSRE](https://github.com/openduty/openduty/blob/main/guides/opensre.md)) can post findings; they are shown as evidence and never change the incident.
-- **Change events**: recent deploys appear next to the incident ([Changes guide](https://github.com/openduty/openduty/blob/main/guides/changes.md)).
+- **Change events**: recent deploys appear next to the incident. Managers can add or delete one by hand, and they expire after 90 days by default ([Changes guide](https://github.com/openduty/openduty/blob/main/guides/changes.md)).
 - **Optional AI**: a plain-language explanation, and a *draft* root-cause note with every statement tagged to evidence, secrets redacted, clearly labelled. Off unless you configure a model. [Root-cause drafts](https://github.com/openduty/openduty/blob/main/guides/root-cause-drafts.md).
 
 ## After it

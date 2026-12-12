@@ -1,0 +1,57 @@
+# Monitoring and Checks
+
+Checks, heartbeats and SLOs are *producers of alerts*: when one fails, it opens an incident through the same engine as everything else, and the same escalation pages people. There is deliberately **no metrics store**: each probe is one reading compared with a limit and kept in the check's history. This is threshold alerting, not a graphing system.
+
+## Check kinds
+
+| Kind | Target | What it proves |
+|---|---|---|
+| `http` | URL | The expected status code(s) (\`expect_status\`) and a response-time limit (\`max_response_ms\`) |
+| `tcp` | `host:port` | The port accepts connections |
+| `tls` | `host:port` | The TLS handshake and certificate |
+| `dns` | name | The name resolves |
+| `icmp` | host or IP | Echo replies, loss and round-trip time (unprivileged sockets only) |
+| `smtp` | `host:port` | The server greets and answers EHLO (never sends mail) |
+| `grpc` | `host:port` | `grpc.health.v1` reports SERVING |
+| `postgres`, `redis` | `host:port` | The server speaks its protocol (no login) |
+| `domain` | bare domain | Registration expiry from RDAP |
+| `host` | `cpu`, `memory`, `disk:/path`, `load`, `load5`, `load15` | Resource use of the machine an agent runs on (Linux and macOS) |
+| `external` | n/a | Any script or job reports its own result ([External checks](https://github.com/openduty/openduty/blob/main/guides/external-checks.md)) |
+
+Each check has an interval (\`interval_seconds\`) and a confirm quorum (how many agents must agree before it counts), and may be paused, resumed and deleted. A check that is still \`unknown\` after two intervals deserves a look. Results can be **ok, warning or critical**, so one check can warn before it pages.
+
+## Agents: checking from somewhere else
+
+`openduty-agent` runs checks from another place, so one network's bad day does not page you.
+
+- It **dials out** over gRPC: no inbound ports, no database credentials.
+- It cannot spawn processes or load plugins; a test fails the build if it ever could. Upgrade it by replacing the binary or image: there is no remote update channel.
+- Give an agent **labels** when enrolling it and select agents by label on a check. The **confirm quorum** ("2 of 3 locations failed") avoids paging on one vantage point's trouble.
+- If an agent loses core it keeps checking from cached assignments and buffers results; on return they become history, never a live page.
+- A `host` check must name exactly one agent (`agent_selector: {"host": "db1"}`), because one healthy machine's OK must not resolve another's breach.
+
+Guides: [Check agents](https://github.com/openduty/openduty/blob/main/guides/agents.md), [capacity](https://github.com/openduty/openduty/blob/main/guides/check-capacity.md).
+
+## Heartbeats
+
+A heartbeat is a dead-man switch for a scheduled job: the job calls `GET /ping/<token>` when it finishes; if no ping arrives within the expected period plus grace, an alert opens. Pings are cheap and need no login. Clicking a heartbeat in the web app opens it for editing. [Heartbeats guide](https://github.com/openduty/openduty/blob/main/guides/heartbeats.md).
+
+## Hosted locations
+
+An operator can run shared agents in several regions and offer them to every organization to check *public* sites. Organizations prove they own a domain (DNS record) before checking it, and limits (locations, checks, domains) are set by the operator. The location list reloads from a file without a restart. [Hosted locations guide](https://github.com/openduty/openduty/blob/main/guides/hosted-locations.md).
+
+## SLOs
+
+Define an objective on a service (for example 99.9% over 30 days); OpenDuty tracks the error budget and can alert on burn rate, so you are paged for "we will miss the objective" rather than every blip. [SLOs guide](https://github.com/openduty/openduty/blob/main/guides/slos.md).
+
+## Bring your own checks
+
+Anything can report as an **external check**, and you can write small plugins in the language of your choice (shell, Python, Node, Go, Kubernetes jobs, GitHub Actions, Lambda). See [Building Plugins](Building-Plugins).
+
+## Status pages
+
+Publish a status page for selected services, post updates, and let your customers subscribe by email or SMS (nothing is subscribed until the person confirms through a link, and every update carries an unsubscribe link). Maintenance windows can be shown publicly with a note. [Status page subscribers](https://github.com/openduty/openduty/blob/main/guides/status-subscribers.md).
+
+## Not covered yet
+
+Checks for blockchain networks (Cosmos, Celestia, Commonware) are proposed in [issue 93](https://github.com/openduty/openduty/issues/93). Swap and inode checks for hosts are tracked as well.

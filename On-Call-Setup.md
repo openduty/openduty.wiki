@@ -1,0 +1,44 @@
+# On-Call Setup
+
+## Schedules
+
+A schedule answers *who is on call right now*. It is made of **layers**. Each layer is a rotation: a kind, a shift length, a handoff time and the people in turn. Where layers overlap, **the higher layer wins**, so a later layer can cover a gap or an exception in the one below. Overrides win over all layers.
+
+The **On-call** page shows, for every schedule, who is on call now and the next 14 days of shifts; \`GET /api/v1/oncall\` and \`GET /api/v1/schedules/{id}/shifts\` give the same by API.
+
+## Escalation policies
+
+A policy is a list of steps. Each step names who to page (a schedule, a person) and how long to wait for an acknowledgement before the next step. A policy can also **repeat** from the first step a set number of times if nobody answers. End it with someone who will always answer.
+
+Because a service points at a policy, changing who gets paged is a change to the policy, not to every service. (Moving a service to a different policy through the API is tracked in an open issue; today use the web app.)
+
+## Changing the schedule for a while
+
+- **Overrides** (administrators): "Sam covers Tuesday". One person on call for a window, whatever the rotation says; shown with an Override badge and removable.
+- **Shift swaps** (any responder): hand part or all of *your own* future shift to a colleague. Nothing changes until they accept, and OpenDuty re-checks you are still on call for that window at that moment. It does not message the colleague, so tell them.
+- **Calendar feed**: a private iCal address (My settings) so on-call shifts show in your calendar. Replacing the address stops the old one.
+- **Shift reminders**: a quiet, low-urgency message before your shift starts, on a channel you choose.
+
+Details: [On-call guide](https://github.com/openduty/openduty/blob/main/guides/oncall.md).
+
+## How people are reached
+
+Each person owns their **contact methods** and **notification rules**. A rule says "after N minutes, for this urgency, use this method". This is per person: the escalation policy decides *who*, the person's rules decide *how*.
+
+Two guard rails exist on purpose:
+- A **push** method (browser or phone) cannot be someone's only method, because a push can be missed. Add an email, SMS or chat rule first.
+- Deleting someone's last non-push method is refused while a push rule depends on it.
+
+## Roles
+
+| Role | Can |
+|---|---|
+| viewer | read everything |
+| responder | acknowledge, snooze, resolve; manage own contact methods and rules |
+| admin | configure schedules, policies, services, checks, rules, members |
+| owner | everything an admin can |
+
+## Good defaults
+
+- Two steps at least, and the second goes to a different person or channel.
+- Review the on-call load in the analytics page: if one person takes most pages, the schedule is the problem.

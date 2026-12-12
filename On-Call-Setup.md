@@ -10,7 +10,7 @@ The **On-call** page shows, for every schedule, who is on call now and the next 
 
 A policy is a list of steps. Each step names who to page (a schedule, a person) and how long to wait for an acknowledgement before the next step. A policy can also **repeat** from the first step a set number of times if nobody answers. End it with someone who will always answer.
 
-Because a service points at a policy, changing who gets paged is a change to the policy, not to every service. (Moving a service to a different policy through the API is tracked in an open issue; today use the web app.)
+Because a service points at a policy, changing who gets paged is a change to the policy, not to every service. A service can be moved to another policy later (Services → Edit, or `PATCH /api/v1/services/{id}`): new incidents use the new policy, incidents already open keep the one they were paged with.
 
 ## Changing the schedule for a while
 

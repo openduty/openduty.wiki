@@ -14,14 +14,60 @@ OPENDUTY_ADMIN_EMAIL=you@example.com OPENDUTY_ADMIN_PASSWORD='choose-a-long-one'
 Open <http://localhost:8080/login> and sign in with that email and password. The admin account is created on first start only.
 This starts Postgres, the core (`api,web,timer` roles) and a notify worker.
 
-> Compose is for trying it out. For anything real set `OPENDUTY_SIGNING_SECRET` (otherwise links in messages stop working at every restart)
-> and read [Deployment](Deployment).
+> Compose is for trying it out. Its file ships **development values** for the database passwords and for `OPENDUTY_SIGNING_SECRET`
+> (the secret that signs the links in messages), so everything works with no configuration, but anyone who has read the file knows
+> them. For anything real, set your own private values in a `.env` file next to `compose.yaml` (or in the environment), keep that file
+> out of version control, and read [Deployment](Deployment). The "random secret at every restart" behaviour described there applies
+> only when a core process is started with *no* signing secret at all, which the bundled Compose file never does.
 
 ## 2. Say how you want to be reached
 
-**My settings → Contact methods.** Add at least one *non-push* method: email (needs SMTP, see [Configuration Reference](Configuration-Reference)),
-SMS, Telegram, ntfy, Pushover, a chat webhook and so on. Then add a **notification rule** ("immediately, high urgency, use this method").
+**My settings → Contact methods.** Add at least one *non-push* method: email (needs SMTP, see below), SMS, Telegram, ntfy, Pushover,
+a chat webhook and so on. Then add a **notification rule** ("immediately, high urgency, use this method").
 A browser or phone push is never allowed to be your only method, because a push can be missed.
+
+### Email with Docker Compose, tested end to end
+
+The base `compose.yaml` does **not** pass any SMTP setting to the `notify` service (the worker that sends email), so putting
+`OPENDUTY_SMTP_*` in your shell or `.env` alone does nothing: with no SMTP address the email adapter is simply not enabled.
+Add the settings with an override file, without editing `compose.yaml`. This one also starts [Mailpit](https://mailpit.axllent.org),
+a test mailbox that catches everything and sends nothing out:
+
+```yaml
+# compose.override.yaml  (Compose reads it automatically next to compose.yaml)
+services:
+  mailpit:
+    image: axllent/mailpit
+    ports:
+      - "127.0.0.1:8025:8025"          # the inbox, in your browser
+  notify:
+    environment:
+      OPENDUTY_SMTP_ADDR: mailpit:1025   # host:port of your SMTP server
+      OPENDUTY_SMTP_FROM: openduty@example.test
+```
+
+Start (or recreate) the stack and check that the worker enabled email:
+
+```sh
+docker compose up -d --build
+docker compose logs notify | grep "adapters enabled"     # the list must include: email
+```
+
+For a real mail server replace the address, and add the login the same way, taken from the environment so nothing is committed:
+
+```yaml
+  notify:
+    environment:
+      OPENDUTY_SMTP_ADDR: smtp.example.com:587
+      OPENDUTY_SMTP_FROM: oncall@example.com
+      OPENDUTY_SMTP_USER: ${SMTP_USER}
+      OPENDUTY_SMTP_PASSWORD: ${SMTP_PASSWORD}
+```
+
+(put `SMTP_USER` and `SMTP_PASSWORD` in your untracked `.env`). Then do steps 3 and 4 below, with an **email** contact method
+and a notification rule for it, and open <http://localhost:8025>: the message `[OpenDuty HIGH] disk full on db1` is in the inbox. The
+incident's timeline shows `triggered`, `escalated` and `notification_sent (email)`. If the inbox stays empty, see
+[Troubleshooting](Troubleshooting#email-never-arrives).
 
 ## 3. Create what a page needs
 

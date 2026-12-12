@@ -20,7 +20,7 @@ Start with the question: **where did it stop?** The path is short: alert → inc
 
 | Symptom | Likely cause |
 |---|---|
-| Email never arrives | `OPENDUTY_SMTP_ADDR` / `_FROM` not set on the **notify** process |
+| Email never arrives | `OPENDUTY_SMTP_ADDR` / `_FROM` not set on the **notify** process. With Docker Compose, `compose.yaml` does not pass them on, so use an override file: [Getting Started](Getting-Started#email-with-docker-compose-tested-end-to-end). Check `docker compose logs notify \| grep "adapters enabled"` lists `email`. |
 | SMS or voice rejected | Twilio/Vonage variables missing on notify; number not E.164 |
 | Telegram button says "not linked" | The person has not linked yet: send `/link` to the bot in a private chat |
 | Telegram buttons do nothing at all | Webhook secret not set, or webhook not registered with `allowed_updates` including `message` and `callback_query` |
@@ -54,3 +54,7 @@ Group, drop or re-prioritise with alert rules, and use maintenance windows for p
 ## Still stuck
 
 Open an issue in the repository with: what you sent, what the timeline shows, the version, and the relevant log lines (remove secrets first).
+
+### Email never arrives
+
+See the table above, and the [Compose email example](Getting-Started#email-with-docker-compose-tested-end-to-end).

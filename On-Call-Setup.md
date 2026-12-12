@@ -12,6 +12,10 @@ A policy is a list of steps. Each step names who to page (a schedule, a person) 
 
 Because a service points at a policy, changing who gets paged is a change to the policy, not to every service. A service can be moved to another policy later (Services → Edit, or `PATCH /api/v1/services/{id}`): new incidents use the new policy, incidents already open keep the one they were paged with.
 
+## Not paging everyone for one outage
+
+When a shared service (a database, an auth provider) fails, every service that depends on it fails too. In **Services → Edit**, tick what a service **depends on**. While one of those has an incident that someone is being paged for, new failures of the dependent service are **recorded but not paged** (state *held*, with the reason on the timeline). When the upstream recovers, each failure that is still open is paged once; ones that recovered never page. After the **longest hold** (default 30 minutes, up to a day) a failure is paged anyway. Cycles are refused. Details and limits: [Service dependencies guide](https://github.com/openduty/openduty/blob/main/guides/dependencies.md).
+
 ## Changing the schedule for a while
 
 - **Overrides** (administrators): "Sam covers Tuesday". One person on call for a window, whatever the rotation says; shown with an Override badge and removable.

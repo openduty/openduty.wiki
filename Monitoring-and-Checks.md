@@ -15,7 +15,7 @@ Checks, heartbeats and SLOs are *producers of alerts*: when one fails, it opens 
 | `grpc` | `host:port` | `grpc.health.v1` reports SERVING |
 | `postgres`, `redis` | `host:port` | The server speaks its protocol (no login) |
 | `domain` | bare domain | Registration expiry from RDAP |
-| `host` | `cpu`, `memory`, `disk:/path`, `load`, `load5`, `load15` | Resource use of the machine an agent runs on (Linux and macOS) |
+| `host` | `cpu`, `memory`, `swap`, `disk:/path`, `inodes:/path`, `load`, `load5`, `load15` | Resource use of the machine an agent runs on (Linux and macOS). **Monitor this machine** on the Agents page creates CPU, memory, disk and load checks in one step |
 | `journey` | base URL | An ordered list of HTTP steps with a cookie jar: log in, then check what needs the login. Values from one response feed later requests; credentials are encrypted secret variables. [Journeys guide](https://github.com/openduty/openduty/blob/main/guides/journeys.md) |
 | `external` | n/a | Any script or job reports its own result ([External checks](https://github.com/openduty/openduty/blob/main/guides/external-checks.md)) |
 

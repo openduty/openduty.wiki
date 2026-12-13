@@ -49,6 +49,10 @@ Define an objective on a service (for example 99.9% over 30 days); OpenDuty trac
 
 Anything can report as an **external check**, and you can write small plugins in the language of your choice (shell, Python, Node, Go, Kubernetes jobs, GitHub Actions, Lambda). See [Building Plugins](Building-Plugins).
 
+## Weekly reliability report
+
+A deterministic digest, no AI: page volume by service (with shares and denominators), what repeats, error budgets read at the end of the period, after-hours load in a chosen time zone, and a plain list of what the numbers do not cover. Preview any period under Weekly report; an administrator can switch on a weekly email (day, hour, time zone) and each member opts in with an email address. The report holds counts only; per-person load is shown to administrators on request and never emailed. [Weekly reliability report](https://github.com/openduty/openduty/blob/main/guides/weekly-reliability-report.md).
+
 ## Browser journeys
 
 A page can load while a broken button stops checkout. `openduty-browser` is a separate program that drives headless Chrome through steps (open, type, click, expect text) and posts each result to a *Pushed result* check, so incidents, silence detection and history work as for any external check. A failed run shows each step with its timing and the failure, and responders can open a screenshot of the failed step: password fields and listed selectors are blacked out, only failures are captured, and screenshots expire with the organization's evidence retention. If the runner stops, OpenDuty raises "has not reported". [Browser journeys](https://github.com/openduty/openduty/blob/main/guides/browser-journeys.md).

@@ -53,6 +53,8 @@ Anything can report as an **external check**, and you can write small plugins in
 
 Publish a status page for selected services, post updates, and let your customers subscribe by email or SMS (nothing is subscribed until the person confirms through a link, and every update carries an unsubscribe link). Maintenance windows can be shown publicly with a note. [Status page subscribers](https://github.com/openduty/openduty/blob/main/guides/status-subscribers.md).
 
+A page can instead be **members only**: readable by signed-in members of your organization, with no subscribers, and invisible to everyone else (the same 404 as a page that does not exist). Choose it per page; existing pages stay public. [Private status pages](https://github.com/openduty/openduty/blob/main/guides/private-status-pages.md).
+
 ## Not covered yet
 
 Checks for blockchain networks (Cosmos, Celestia, Commonware) are proposed in [issue 93](https://github.com/openduty/openduty/issues/93). Swap and inode checks for hosts are tracked as well.

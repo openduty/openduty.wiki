@@ -49,6 +49,10 @@ Define an objective on a service (for example 99.9% over 30 days); OpenDuty trac
 
 Anything can report as an **external check**, and you can write small plugins in the language of your choice (shell, Python, Node, Go, Kubernetes jobs, GitHub Actions, Lambda). See [Building Plugins](Building-Plugins).
 
+## Latency baseline preview
+
+On a check's page, a read-only preview shows what a learned latency range (same hour of the week, robust to past outliers, a 7-day learning period) would have flagged over the last weeks, next to a fixed limit you type in: regular peaks are expected, sustained regressions are flagged with their range and reason, sparse and missing hours are never judged. It raises no alert. [Latency baseline preview](https://github.com/openduty/openduty/blob/main/guides/latency-baseline-preview.md).
+
 ## Plugin runner
 
 `openduty-plugins` is a separate program that runs Nagios-style plugins (exit 0 ok, 1 warning, 2 critical; first output line is the message; text after `|` is performance data) on a schedule and reports each outcome to an external check. It runs only plain file names from one directory the operator names, with no shell, an empty environment, a timeout that stops the plugin and its helpers, and a 64 KiB output cap. The agent never runs external code and cannot link it. [Plugin runner](https://github.com/openduty/openduty/blob/main/guides/plugin-runner.md).

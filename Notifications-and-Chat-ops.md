@@ -43,3 +43,7 @@ Twilio or Vonage. Reply to an SMS to acknowledge; answer a call and press a key.
 ## Optional: explanations and root-cause drafts
 
 If you configure a language model endpoint, an incident can show a plain-language explanation and a **draft** root-cause note built from the timeline and evidence, with secrets redacted and every claim tagged to its source. It is clearly labelled as a draft, never changes an incident, and nothing is sent anywhere unless you set it up. [Root-cause drafts](https://github.com/openduty/openduty/blob/main/guides/root-cause-drafts.md).
+
+## Slack incident channels
+
+A service can open a public Slack channel for each qualifying incident (opt in per service, High urgency only or any). The channel gets the title, urgency, service name and links back, never alert details or notes, and the resolution is posted to it. It runs on the timer worker, so Slack problems never delay paging; failures are shown on the incident with a Try again button. [Slack incident channels](https://github.com/openduty/openduty/blob/main/guides/slack-incident-channels.md).

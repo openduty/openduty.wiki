@@ -35,6 +35,7 @@ Everything is configured by environment variables. A variable that is not listed
 | SMS and voice (Vonage) | `OPENDUTY_VONAGE_API_KEY`, `_API_SECRET`, `_APPLICATION_ID`, `_FROM`, `_PRIVATE_KEY_FILE`, `_SIGNATURE_SECRET`, `_SIGNATURE_METHOD` |
 | Telegram | `OPENDUTY_TELEGRAM_BOT_TOKEN` (sending), `OPENDUTY_TELEGRAM_WEBHOOK_SECRET` (buttons and `/link`) |
 | Slack buttons and commands | `OPENDUTY_SLACK_SIGNING_SECRET` |
+| Slack incident channels (single-organization installs) | `OPENDUTY_SLACK_BOT_TOKEN` (scopes `channels:manage`, `channels:read`, `chat:write`); `OPENDUTY_SLACK_API_URL` optional |
 | Matrix | `OPENDUTY_MATRIX_HOMESERVER`, `OPENDUTY_MATRIX_ACCESS_TOKEN` |
 | Pushover | `OPENDUTY_PUSHOVER_APP_TOKEN` |
 | Custom webhook signing | `OPENDUTY_WEBHOOK_SECRET` |

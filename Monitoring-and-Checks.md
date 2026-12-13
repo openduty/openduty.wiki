@@ -49,6 +49,10 @@ Define an objective on a service (for example 99.9% over 30 days); OpenDuty trac
 
 Anything can report as an **external check**, and you can write small plugins in the language of your choice (shell, Python, Node, Go, Kubernetes jobs, GitHub Actions, Lambda). See [Building Plugins](Building-Plugins).
 
+## Plugin runner
+
+`openduty-plugins` is a separate program that runs Nagios-style plugins (exit 0 ok, 1 warning, 2 critical; first output line is the message; text after `|` is performance data) on a schedule and reports each outcome to an external check. It runs only plain file names from one directory the operator names, with no shell, an empty environment, a timeout that stops the plugin and its helpers, and a 64 KiB output cap. The agent never runs external code and cannot link it. [Plugin runner](https://github.com/openduty/openduty/blob/main/guides/plugin-runner.md).
+
 ## Weekly reliability report
 
 A deterministic digest, no AI: page volume by service (with shares and denominators), what repeats, error budgets read at the end of the period, after-hours load in a chosen time zone, and a plain list of what the numbers do not cover. Preview any period under Weekly report; an administrator can switch on a weekly email (day, hour, time zone) and each member opts in with an email address. The report holds counts only; per-person load is shown to administrators on request and never emailed. [Weekly reliability report](https://github.com/openduty/openduty/blob/main/guides/weekly-reliability-report.md).

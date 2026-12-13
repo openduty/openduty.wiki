@@ -49,6 +49,10 @@ Define an objective on a service (for example 99.9% over 30 days); OpenDuty trac
 
 Anything can report as an **external check**, and you can write small plugins in the language of your choice (shell, Python, Node, Go, Kubernetes jobs, GitHub Actions, Lambda). See [Building Plugins](Building-Plugins).
 
+## Browser journeys
+
+A page can load while a broken button stops checkout. `openduty-browser` is a separate program that drives headless Chrome through steps (open, type, click, expect text) and posts each result to a *Pushed result* check, so incidents, silence detection and history work as for any external check. A failed run shows each step with its timing and the failure, and responders can open a screenshot of the failed step: password fields and listed selectors are blacked out, only failures are captured, and screenshots expire with the organization's evidence retention. If the runner stops, OpenDuty raises "has not reported". [Browser journeys](https://github.com/openduty/openduty/blob/main/guides/browser-journeys.md).
+
 ## Status pages
 
 Publish a status page for selected services, post updates, and let your customers subscribe by email or SMS (nothing is subscribed until the person confirms through a link, and every update carries an unsubscribe link). Maintenance windows can be shown publicly with a note. [Status page subscribers](https://github.com/openduty/openduty/blob/main/guides/status-subscribers.md).
